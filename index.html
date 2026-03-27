@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Reading + Speaking | Complete Worksheet + Writing Practice</title>
+  <style>
+    :root {
+      --bg1: #e8f1ff;
+      --bg2: #ffe9f7;
+      --bg3: #fff4c9;
+      --bg4: #dffcf3;
+      --card: rgba(255,255,255,0.95);
+      --text: #1a1f58;
+      --muted: #5f6899;
+      --accent: #6a5cff;
+      --accent-2: #ff7a59;
+      --accent-3: #00c7a5;
+      --accent-4: #ff4fb3;
+      --accent-5: #ffd84f;
+      --border: rgba(106,92,255,0.20);
+      --shadow: 0 20px 50px rgba(93, 77, 193, 0.16);
+      --radius: 28px;
+      --blue: #1976d2;
+      --blue2: #64b5f6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 8% 10%, rgba(106,92,255,0.24) 0%, transparent 20%),
+        radial-gradient(circle at 88% 12%, rgba(255,79,179,0.18) 0%, transparent 22%),
+        radial-gradient(circle at 15% 85%, rgba(255,216,79,0.18) 0%, transparent 20%),
+        radial-gradient(circle at 88% 78%, rgba(0,199,165,0.14) 0%, transparent 20%),
+        linear-gradient(135deg, var(--bg1), var(--bg2) 38%, var(--bg3) 70%, var(--bg4));
+      min-height: 100vh;
+    }
+
+    /* Persistent navigation bar */
+    .global-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(106,92,255,0.2);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .global-nav button {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      background: linear-gradient(135deg, #ffffff, #f5f6ff);
+      color: var(--text);
+      border: 1px solid rgba(106,92,255,0.18);
+    }
+    .global-nav button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(106,92,255,0.12);
+    }
+    .global-nav button.active-tab {
+      background: linear-gradient(135deg, var(--accent), #8a5cff, var(--accent-4));
+      color: white;
+      border: none;
+      outline: 3px solid rgba(106,92,255,0.2);
+    }
+
+    .page { display: none; min-height: 100vh; padding: 24px 16px 36px; }
+    .page.active { display: block; }
+    .wrap { width: min(1180px, 100%); margin: 0 auto; }
+
+    .hero, .card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero {
+      padding: 30px;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.97), rgba(255,255,255,0.9)),
+                  linear-gradient(120deg, rgba(106,92,255,0.10), rgba(255,79,179,0.08), rgba(255,216,79,0.10));
+    }
+    .hero::after { content: "📚✨"; position: absolute; right: 20px; top: 14px; font-size: 48px; opacity: 0.22; }
+    .eyebrow {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(106,92,255,.18), rgba(255,79,179,.16), rgba(255,216,79,.16));
+      color: #4b42b5;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(106,92,255,.12);
+      position: relative;
+      z-index: 1;
+    }
+    h1 { font-size: clamp(34px, 5vw, 56px); background: linear-gradient(135deg, #4c45c8, #ff4fb3 55%, #ff9a3d); -webkit-background-clip: text; background-clip: text; color: transparent; margin: 0 0 12px; }
+    h2 { font-size: clamp(24px, 3vw, 34px); color: #3a3f9d; margin: 0 0 12px; }
+    .subtitle { font-size: 17px; color: var(--muted); max-width: 760px; line-height: 1.65; margin-bottom: 0; position: relative; z-index: 1; }
+
+    /* reading, email, tf, etc containers */
+    .reading-stack, .email-embed, .assistant-embed, .monologue-embed, .tf-embed {
+      background: linear-gradient(135deg, #e6f2ff, #cce0ff);
+      border-radius: 26px; overflow: hidden; border: 4px solid var(--blue);
+    }
+    .reading-header, .email-embed-header, .assistant-embed-header, .monologue-embed-header, .tf-embed-header {
+      background: linear-gradient(90deg, var(--blue), var(--blue2));
+      color: white; padding: 20px 22px; text-align: center; position: relative;
+    }
+    .reading-title, .email-embed-title, .assistant-embed-title, .monologue-embed-title, .tf-embed-title {
+      font-size: clamp(24px, 4vw, 36px); font-weight: 900; margin: 0; color: white;
+    }
+    .reading-title span, .email-embed-title span, .assistant-embed-title span, .monologue-embed-title span, .tf-embed-title span { color: #ffd54f; }
+    .reading-body, .email-embed-body, .assistant-embed-body, .monologue-embed-body, .tf-embed-body { padding: 20px; }
+    .reading-card, .email-card-inner, .assistant-card, .monologue-card, .tf-card {
+      background: linear-gradient(135deg, #f9fbff, #eef4fb);
+      border-radius: 20px; padding: 20px; border: 3px solid #64b5f6; position: relative;
+    }
+    .reading-text { background: white; border-radius: 20px; padding: 20px; }
+    .reading-text p { margin: 0 0 12px; font-size: 1.1rem; line-height: 1.6; color: #2c3e66; font-weight: 500; }
+    .question-list { display: grid; gap: 15px; margin-top: 20px; }
+    .question { padding: 16px; background: rgba(255,255,255,0.92); border-radius: 22px; }
+    .question strong { font-size: 1.2rem; color: #2d3490; display: block; }
+
+    /* TF styles */
+    .tf-text-block { background: white; border-radius: 20px; padding: 20px; margin-bottom: 20px; border: 2px solid rgba(106,92,255,0.2); }
+    .highlight { background-color: #fff0b5; border-radius: 10px; padding: 2px 6px; font-weight: 600; }
+    .tf-statements-grid { display: flex; flex-direction: column; gap: 16px; margin: 20px 0; }
+    .tf-question-card { background: rgba(255,255,255,0.96); border-radius: 24px; border: 1px solid rgba(106,92,255,0.25); }
+    .tf-question-stem { background: #f0f3fe; padding: 14px 18px; display: flex; gap: 12px; flex-wrap: wrap; font-weight: 700; }
+    .tf-q-num { background: linear-gradient(135deg, var(--accent), #8a5cff); width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 40px; color: white; font-weight: bold; }
+    .tf-options { display: flex; flex-wrap: wrap; gap: 12px; padding: 14px 18px; background: white; }
+    .tf-opt-btn { flex:1; min-width:100px; background:#f1f4fe; border-radius:40px; padding:8px 12px; text-align:center; font-weight:600; cursor:pointer; border:1px solid rgba(106,92,255,0.3); display:flex; align-items:center; justify-content:center; gap:8px; }
+    .tf-opt-btn.selected { background: linear-gradient(135deg, rgba(106,92,255,0.2), rgba(255,79,179,0.1)); border-color: var(--accent); }
+    .tf-feedback { padding: 8px 18px 16px; }
+    .tf-fb-msg { padding: 10px 16px; border-radius: 20px; display: none; }
+    .tf-correct { background: #e5f7ed; color: #1f6e4a; border-left: 5px solid #00c7a5; }
+    .tf-incorrect { background: #ffece8; color: #b14b3c; border-left: 5px solid #ff7a59; }
+    .tf-controls { display: flex; justify-content: center; gap: 16px; margin: 20px 0; }
+    .tf-result { margin-top: 16px; padding: 14px; border-radius: 40px; text-align: center; font-weight: 700; display: none; }
+
+    /* Email & Monologue carousels */
+    .email-screen, .monologue-screen { display: none; }
+    .email-screen.active, .monologue-screen.active { display: block; }
+    .email-header-box, .assistant-intro, .monologue-intro { background: #e8f5e9; padding: 16px; border-radius: 15px; margin-bottom: 20px; border-left: 8px solid #4caf50; }
+    .email-body-box { background: white; padding: 20px; border-radius: 15px; margin-bottom: 20px; border-left: 8px solid #ff9800; }
+    .email-questions { background: #f3e5f5; padding: 20px; border-radius: 15px; margin-bottom: 20px; border-left: 8px solid #9c27b0; }
+    .email-question-item { margin-bottom: 12px; padding-left: 30px; position: relative; font-weight: 500; }
+    .email-question-item::before { content: "📚"; position: absolute; left: 0; }
+    .email-requirements { background: #fff8e1; padding: 18px; border-radius: 15px; border-left: 8px solid #ff9800; }
+    .word-limit-badge { display: inline-block; background: linear-gradient(90deg, var(--blue), var(--blue2)); color: white; padding: 6px 16px; border-radius: 25px; font-weight: 700; margin: 8px 0; }
+    .assistant-question, .monologue-point { background: #f3e5f5; padding: 18px; border-radius: 18px; border-left: 8px solid #9c27b0; font-size: 1.1rem; font-weight: 700; margin-bottom: 15px; }
+    .email-navigation, .monologue-navigation { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px; background: #f5f7fa; flex-wrap: wrap; margin-top: 16px; border-radius: 20px; }
+    .email-nav-btn, .monologue-nav-btn { padding: 10px 20px; border-radius: 40px; font-weight: 700; color: white; border: none; cursor: pointer; }
+    .email-prev-btn, .monologue-prev-btn { background: #4caf50; }
+    .email-next-btn, .monologue-next-btn { background: var(--blue); }
+    .email-counter, .monologue-counter { background: #ff9800; color: white; padding: 6px 16px; border-radius: 40px; display: flex; gap: 8px; align-items: center; font-weight: 700; }
+    .counter-bubble { background: white; color: #e65100; min-width: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; padding: 2px; }
+
+    /* Speaking gap-fill styles */
+    .speaking-card { background: #fffbfe; border-radius: 2rem; padding: 1.5rem; margin-bottom: 2rem; box-shadow: 0 20px 30px -12px rgba(100,50,80,0.2); border: 1px solid #ffe6f2; }
+    .speaking-card h2 { font-size: 1.6rem; color: #b36298; border-left: 8px solid #df8fbc; padding-left: 1rem; margin-bottom: 1rem; }
+    .word-bank { background: #fef2f9; border-radius: 1.5rem; padding: 1rem; margin-bottom: 1.5rem; }
+    .bank-title { font-size: 1.1rem; font-weight: 700; color: #a15389; display: flex; gap: 8px; align-items: center; margin-bottom: 0.8rem; }
+    .words-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .word-btn { background: #f4e5fc; border: none; padding: 6px 16px; border-radius: 40px; font-weight: 600; color: #5d2c55; cursor: pointer; transition: 0.2s; }
+    .word-btn.selected { background: #bc7ca8; color: white; }
+    .word-btn.used { background: #cfbcce; text-decoration: line-through; pointer-events: none; opacity: 0.6; }
+    .speech { background: #fef9fc; border-radius: 1.3rem; padding: 1rem; margin: 1rem 0; border-left: 5px solid #f0bed9; font-size: 1rem; }
+    .speaker { font-weight: 800; color: #b34e87; margin-right: 12px; }
+    .gap { display: inline-block; min-width: 90px; background: #f8ebf2; border-radius: 40px; padding: 0.2rem 0.8rem; margin: 0 2px; text-align: center; font-weight: 700; border-bottom: 3px dashed #ca95b4; cursor: pointer; }
+    .gap.correct { background: #cbeadf; border-bottom: 3px solid #2b7a5c; }
+    .gap.incorrect { background: #ffe2e2; border-bottom: 3px solid #cf6a6a; text-decoration: line-through; }
+    .global-reset { text-align: center; margin: 1rem 0; }
+    .global-btn { background: #ddb7cf; border: none; padding: 8px 24px; border-radius: 60px; font-weight: 700; cursor: pointer; }
+    .card-actions { display: flex; gap: 12px; margin-top: 10px; }
+    .sec-btn { background: #edd9e6; border: none; padding: 4px 12px; border-radius: 30px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+
+    /* Writing practice styles */
+    .writing-container { background: #fffbfe; border-radius: 2rem; padding: 1.5rem; box-shadow: 0 20px 30px -12px rgba(100,50,80,0.2); }
+    .statement-card { background: #fffbfe; border-radius: 1.5rem; padding: 1rem; margin-bottom: 1.2rem; border: 1px solid #ffe2f0; }
+    .statement-header { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 0.6rem; }
+    .num { background: linear-gradient(135deg, #e8b5d0, #dc9bc2); width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 60px; font-weight: 800; color: #4a1f3a; font-size: 1.2rem; }
+    .prompt { font-size: 1rem; font-weight: 700; background: #ffecf5; color: #b53a74; padding: 0.4rem 1rem; border-radius: 40px; flex: 1; border-left: 4px solid #f57cac; }
+    .options-hint { font-size: 0.85rem; font-weight: 600; background: #fff0f8; color: #c53a7a; border: 1px solid #ffb0cf; border-radius: 40px; padding: 0.3rem 1rem; margin: 0.4rem 0 0.8rem 1rem; display: inline-block; }
+    .options-hint::before { content: "📌"; margin-right: 6px; }
+    .answer-area textarea { width: 100%; border-radius: 1rem; border: 1px solid #f3d3e6; background: #fffbfe; padding: 0.6rem; font-size: 0.9rem; resize: vertical; }
+    .action-bar { display: flex; justify-content: center; gap: 16px; margin: 1.2rem 0 0.8rem; flex-wrap: wrap; }
+    .btn { background: #ddb7cf; border: none; padding: 6px 20px; border-radius: 40px; font-weight: 700; cursor: pointer; }
+    .btn-outline { background: #f9eef5; border: 1px solid #dcb5ce; }
+    .toast-msg { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #482b3e; color: #ffeef7; padding: 5px 16px; border-radius: 40px; font-size: 0.8rem; opacity: 0; transition: opacity 0.2s; pointer-events: none; z-index: 1000; }
+    @media (max-width: 700px) { .gap { min-width: 70px; } .prompt { font-size: 0.9rem; } .global-nav button { padding: 6px 12px; font-size: 12px; } }
+  </style>
+</head>
+<body>
+
+<!-- Persistent navigation bar -->
+<div class="global-nav" id="globalNav"></div>
+
+<!-- ==================== ALL PAGES ==================== -->
+<!-- Page 1: Speaking Practice -->
+<section class="page" id="page-speaking">
+  <div class="wrap">
+    <div class="hero"><div class="eyebrow">🎙️ Speaking Practice · Fill the Gaps</div><h1>Speaking Activity</h1><p class="subtitle">Tap a word → tap a blank. Each word used only once. Build your speaking fluency!</p></div>
+    <div class="speaking-card" id="card1"><h2>🎭 Reading habits · Bob & Amy</h2><div class="word-bank"><div class="bank-title">📌 WORDS <span>click a word, then click a blank</span></div><div class="words-grid" id="bankCard1"></div><div class="card-actions"><button class="sec-btn clear-selection" data-card="1">🗑️ Clear selected</button><button class="sec-btn reset-card" data-card="1">⟳ Reset gaps</button></div></div>
+      <div class="speech"><span class="speaker">🗣️ Bob:</span> I think it’s important to read because it helps you <span class="gap" data-correct="relax">______</span>. It’s also a good way to learn new words and <span class="gap" data-correct="improve">______</span> your vocabulary. When I read a book, I can <span class="gap" data-correct="imagine">______</span> the characters and the places they go to. It’s like watching a film in my head. I think reading books helps you develop your <span class="gap" data-correct="imagination">______</span>.</div>
+      <div class="speech"><span class="speaker">🎤 Amy:</span> To be honest, I don’t really enjoy <span class="gap" data-correct="reading">______</span> books, I find it boring. I prefer <span class="gap" data-correct="watching">______</span> movies or shows instead.</div>
+    </div>
+    <div class="speaking-card" id="card2"><h2>📚 Paper books vs E-books · opinions</h2><div class="word-bank"><div class="bank-title">📌 WORDS <span>tap a word → tap a blank</span></div><div class="words-grid" id="bankCard2"></div><div class="card-actions"><button class="sec-btn clear-selection" data-card="2">🗑️ Clear selected</button><button class="sec-btn reset-card" data-card="2">⟳ Reset gaps</button></div></div>
+      <div class="speech"><span class="speaker">📖 Sam:</span> I prefer paper books. I think it’s because I <span class="gap" data-correct="spend">______</span> so much time looking at screens. Reading a paper book doesn’t have a negative <span class="gap" data-correct="effect">______</span> on my health. Also, I can take a book anywhere. Paper books are easier to <span class="gap" data-correct="share">______</span> with friends.</div>
+      <div class="speech"><span class="speaker">📱 Veronica:</span> Personally, I prefer e-books because they’re <span class="gap" data-correct="cheaper">______</span> than paper books. You can <span class="gap" data-correct="carry">______</span> hundreds of books on an e-reader. E-readers have many good features, for example, a <span class="gap" data-correct="dictionary">______</span>.</div>
+      <div class="speech"><span class="speaker">📘 Daria:</span> I like paper books because I can <span class="gap" data-correct="hold">______</span> them in my hands. I don’t like reading on <span class="gap" data-correct="screens">______</span>. But e-books are <span class="gap" data-correct="convenient">______</span> to read anywhere on devices.</div>
+    </div>
+    <div class="global-reset"><button class="global-btn" id="globalResetBtn">⟳ Reset ALL gaps (both texts)</button></div>
+    <footer style="text-align:center; font-size:0.75rem; margin-top:20px;">💡 Green = correct · Red = wrong · Used words become grayed out</footer>
+  </div>
+</section>
+
+<!-- Page 2: Reading Text -->
+<section class="page" id="page-reading">
+  <div class="wrap">
+    <div class="hero"><div class="eyebrow">Reading Poster Worksheet</div><h1>Topic: Books and Reading</h1><p class="subtitle">Read the text, then move to other tasks.</p></div>
+    <div class="reading-stack"><div class="reading-header"><h2 class="reading-title">Read the <span>Text</span></h2></div><div class="reading-body"><div class="reading-card"><div class="reading-text"><p>Reading is one of the best habits.</p><p>Reading helps people discover new things, widen their outlook and just relax.</p><p>There are two large groups of books: fiction and non-fiction.</p><p>Fiction books are most popular with readers and include short stories, different novels and poetry.</p><p>Non-fiction books include dictionaries, reference books, biographies and encyclopedias.</p><p>Today TV and the Internet have almost replaced paper books.</p><p>Modern technologies made it possible for us to use electronic readers.</p><p>On the one hand, such e-readers are very convenient, as they do not take up much space and weigh little.</p><p>They can be read in low light and even darkness.</p><p>The production of e-books does not need paper, so they are more environmentally friendly.</p><p>On the other hand, e-books have some disadvantages.</p><p>To begin with, they are rather expensive and not everyone can afford them.</p><p>Secondly, free electronic texts to download are hard to find.</p><p>Besides, paper books are more pleasant to hold in your hands and turn the pages.</p><p>In conclusion, it is impossible to live without reading, and even if paper books disappear in the future, people will never stop reading.</p></div></div></div></div><div class="small-note">Interactive worksheet: use the buttons above to switch between tasks.</div>
+  </div></div>
+</section>
+
+<!-- Page 3: Answer Questions -->
+<section class="page" id="page-answers">
+  <div class="wrap"><div class="hero"><div class="eyebrow">Discussion Questions</div><h1>Answer the Questions</h1><p class="subtitle">Think about the text and your own opinion.</p></div><div class="card" style="padding:28px;"><h2>Questions</h2><div class="question-list"><div class="question"><strong>1. Is reading a good habit?</strong></div><div class="question"><strong>2. What kinds of books do you know?</strong></div><div class="question"><strong>3. What are the advantages of reading?</strong></div><div class="question"><strong>4. What disadvantages can reading have?</strong></div><div class="question"><strong>5. When do you usually read?</strong></div><div class="question"><strong>6. Do you read paper books or electronic ones?</strong></div><div class="question"><strong>7. What are the advantages and disadvantages of e-books?</strong></div><div class="question"><strong>8. Do you think that paper books may disappear in the future? Why / why not?</strong></div><div class="question"><strong>9. Do you often borrow books from the library?</strong></div><div class="question"><strong>10. Do you think that libraries may disappear in the future? Why / why not?</strong></div></div></div></div>
+</section>
+
+<!-- Page 4: True/False/Not Stated -->
+<section class="page" id="page-tf">
+  <div class="wrap"><div class="hero"><div class="eyebrow">True / False / Not stated</div><h1>What Do Teenagers Read?</h1><p class="subtitle">Read the text and decide if the statements are true, false, or not stated.</p></div><div class="tf-embed"><div class="tf-embed-header"><h2 class="tf-embed-title">Reading <span>Comprehension</span></h2></div><div class="tf-embed-body"><div class="tf-card"><div class="tf-text-block" id="tf-text-block"></div><div class="tf-statements-grid" id="tf-questions-container"></div><div class="tf-controls"><button class="tf-check-btn primary" id="tfCheckBtn">✅ Проверить ответы</button><button class="tf-reset-btn" id="tfResetBtn">🔄 Начать заново</button></div><div id="tfResultBanner" class="tf-result"></div></div></div></div></div>
+</section>
+
+<!-- Page 5: Writing Practice (moved after True/False) -->
+<section class="page" id="page-writing">
+  <div class="wrap"><div class="hero"><div class="eyebrow">✍️ WRITING PRACTICE</div><h1>MY PROFILE</h1><p class="subtitle">Write your own true answers — they are saved automatically. Use them for speaking!</p></div><div class="writing-container"><div id="writingStatements"></div><div class="action-bar"><button class="btn" id="copyAllWritingBtn">📋 Copy all my answers</button><button class="btn btn-outline" id="resetAllWritingBtn">⟳ Clear all & reset</button></div><footer style="text-align:center; font-size:0.75rem;">💬 Each field is saved automatically — refresh the page and your answers stay.</footer></div></div>
+</section>
+
+<!-- Page 6: Email Writing -->
+<section class="page" id="page-email">
+  <div class="wrap"><div class="hero"><div class="eyebrow">Email Writing Practice</div><h1>Write Email</h1><p class="subtitle">Answer the questions in an email (100–120 words).</p></div><div class="email-embed"><div class="email-embed-header"><h2 class="email-embed-title">ОГЭ <span>Reading</span> Books</h2></div><div class="email-embed-body"><div class="email-screen active" id="email-screen-1"><div class="email-card-inner"><div class="email-header-box"><p><strong>From:</strong> Ben@mail.uk</p><p><strong>To:</strong> Russian_friend@oge.ru</p><p><strong>Subject:</strong> Books</p></div><div class="email-body-box"><p>What an awful task – to read boring books all summer! And the list is so long! I like reading but the books I like are usually not my school's choice.</p></div><div class="email-questions"><h3>Questions to answer:</h3><div class="email-question-item">How long is your school's list of books?</div><div class="email-question-item">What kind of books do you like to read?</div><div class="email-question-item">Do you think an electronic book is a good choice when you're travelling in the summer, and why?</div></div><div class="email-requirements"><h4>Your task:</h4><p>Write a message to Ben and answer his 3 questions.</p><div class="word-limit-badge">100–120 WORDS</div></div></div></div><div class="email-screen" id="email-screen-2"><div class="email-card-inner"><div class="email-header-box"><p><strong>From:</strong> Harry@mail.uk</p><p><strong>To:</strong> Russian_friend@oge.ru</p><p><strong>Subject:</strong> Reading</p></div><div class="email-body-box"><p>It may sound unusual, but my friend likes reading very much. As for me, I read only books from the school list.</p></div><div class="email-questions"><h3>Questions to answer:</h3><div class="email-question-item">What books do you like to read?</div><div class="email-question-item">Do you prefer e-books or paper books and why?</div><div class="email-question-item">What hobbies apart from reading are popular with your friends?</div></div><div class="email-requirements"><h4>Your task:</h4><p>Write a message to Harry and answer his 3 questions.</p><div class="word-limit-badge">100–120 WORDS</div></div></div></div><div class="email-screen" id="email-screen-3"><div class="email-card-inner"><div class="email-header-box"><p><strong>From:</strong> Jane@mail.uk</p><p><strong>To:</strong> Russian_friend@oge.ru</p><p><strong>Subject:</strong> Books</p></div><div class="email-body-box"><p>My parents ask me if I'd like to get an electronic book as a birthday present. I don't know what to answer as I've never used it actually.</p></div><div class="email-questions"><h3>Questions to answer:</h3><div class="email-question-item">What is the main advantage of an e-book, in your opinion?</div><div class="email-question-item">What kinds of books do you like reading?</div><div class="email-question-item">How do you choose a book to read?</div></div><div class="email-requirements"><h4>Your task:</h4><p>Write a message to Jane and answer her 3 questions.</p><div class="word-limit-badge">100–120 WORDS</div></div></div></div></div><div class="email-navigation"><button class="email-nav-btn email-prev-btn" id="email-prev-btn" disabled>← Previous Email</button><div class="email-counter">EMAIL <span class="counter-bubble" id="current-email-num">1</span> OF 3</div><button class="email-nav-btn email-next-btn" id="email-next-btn">Next Email →</button></div><div class="email-footer"><p>📚 ОГЭ ENGLISH EXAM - READING & BOOKS TOPICS 📚</p></div></div></div>
+</section>
+
+<!-- Page 7: Electronic Assistant -->
+<section class="page" id="page-assistant">
+  <div class="wrap"><div class="hero"><div class="eyebrow">Electronic Assistant</div><h1>Electronic Assistant</h1><p class="subtitle">Answer the questions clearly and in full sentences.</p></div><div class="assistant-embed"><div class="assistant-embed-header"><h2 class="assistant-embed-title">Electronic <span>Assistant</span></h2></div><div class="assistant-embed-body"><div class="assistant-card"><div class="assistant-intro"><p>Answer the questions clearly and in full sentences.</p></div><div class="assistant-questions"><div class="assistant-question">1. What kind of books do you like to read?</div><div class="assistant-question">2. Who is your favourite writer?</div><div class="assistant-question">3. How often do you borrow books from the library?</div><div class="assistant-question">4. Why do you think teenagers are reading less and less now?</div><div class="assistant-question">5. How can reading English books help students to improve their English?</div><div class="assistant-question">6. What book would you recommend to your friend who wants to read something for pleasure and why?</div></div></div></div><div class="assistant-footer"><p>💻 ELECTRONIC ASSISTANT - BOOKS & READING 💻</p></div></div></div>
+</section>
+
+<!-- Page 8: Monologue -->
+<section class="page" id="page-monologue">
+  <div class="wrap"><div class="hero"><div class="eyebrow">Monologue</div><h1>Monologue</h1><p class="subtitle">Switch between speaking cards below.</p></div><div class="monologue-embed"><div class="monologue-embed-header"><h2 class="monologue-embed-title">Task 3 <span>Monologue</span></h2></div><div class="monologue-embed-body"><div class="monologue-screen active" id="monologue-screen-1"><div class="monologue-card"><div class="monologue-intro"><p><strong>Task 3.</strong> You are going to give a talk about books.</p><p>You will have to start in <strong>1.5 minutes</strong> and speak for <strong>not more than 2 minutes</strong> <span class="word-limit-badge">10–12 sentences</span></p></div><div class="monologue-points"><div class="monologue-point">whether reading is still popular with teenagers, and why, or why not</div><div class="monologue-point">what kind of books you like reading</div><div class="monologue-point">why many people prefer e-books to paper books</div><div class="monologue-point">what your attitude to reading is</div></div></div></div><div class="monologue-screen" id="monologue-screen-2"><div class="monologue-card"><div class="monologue-intro"><p><strong>Task 3.</strong> You are going to give a talk about books.</p><p>You will have to start in <strong>1.5 minutes</strong> and speak for <strong>not more than 2 minutes</strong> <span class="word-limit-badge">10–12 sentences</span></p></div><div class="monologue-points"><div class="monologue-point">what kind of books modern teenagers enjoy reading</div><div class="monologue-point">whether libraries are necessary nowadays or not, and why</div><div class="monologue-point">what book you have read recently, and what it was about</div><div class="monologue-point">what your attitude to public libraries is</div></div></div></div></div><div class="monologue-navigation"><button class="monologue-nav-btn monologue-prev-btn" id="monologue-prev-btn" disabled>← Previous Task</button><div class="monologue-counter">TASK <span class="counter-bubble" id="current-monologue-num">1</span> OF 2</div><button class="monologue-nav-btn monologue-next-btn" id="monologue-next-btn">Next Task →</button></div><div class="monologue-footer"><p>🎤 ОГЭ ENGLISH EXAM - MONOLOGUE ABOUT BOOKS 🎤</p></div></div></div>
+</section>
+
+<div id="toastMsg" class="toast-msg"></div>
+
+<script>
+  // ==================== GLOBAL NAVIGATION ====================
+  // Order: Speaking, Reading, Answers, TF, Writing, Email, Assistant, Monologue
+  const pages = ['page-speaking', 'page-reading', 'page-answers', 'page-tf', 'page-writing', 'page-email', 'page-assistant', 'page-monologue'];
+  const pageNames = {
+    'page-speaking': '🗣️ Speaking Practice',
+    'page-reading': '📖 Read the Text',
+    'page-answers': '❓ Answer Questions',
+    'page-tf': '✅ True/False/NS',
+    'page-writing': '✍️ Writing Practice',
+    'page-email': '📧 Write Email',
+    'page-assistant': '💻 Assistant',
+    'page-monologue': '🎤 Monologue'
+  };
+
+  function showPage(pageId) {
+    pages.forEach(id => document.getElementById(id).classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    document.querySelectorAll('.global-nav button').forEach(btn => btn.classList.remove('active-tab'));
+    const activeBtn = document.querySelector(`.global-nav button[data-page="${pageId}"]`);
+    if (activeBtn) activeBtn.classList.add('active-tab');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function buildGlobalNav() {
+    const navContainer = document.getElementById('globalNav');
+    if (!navContainer) return;
+    navContainer.innerHTML = '';
+    pages.forEach(pageId => {
+      const btn = document.createElement('button');
+      btn.textContent = pageNames[pageId];
+      btn.setAttribute('data-page', pageId);
+      btn.onclick = () => showPage(pageId);
+      navContainer.appendChild(btn);
+    });
+    // highlight first page by default
+    const firstBtn = navContainer.querySelector('button');
+    if (firstBtn) firstBtn.classList.add('active-tab');
+  }
+
+  // ==================== SPEAKING GAP-FILL ====================
+  const card1Words = ["relax","improve","imagine","imagination","reading","watching"];
+  const card2Words = ["spend","effect","share","cheaper","carry","dictionary","hold","screens","convenient"];
+  const speakingState = {
+    card1: { used: new Set(), selectedWord: null, selectedBtn: null, wordToBtn: new Map() },
+    card2: { used: new Set(), selectedWord: null, selectedBtn: null, wordToBtn: new Map() }
+  };
+  function buildWordBank(cardId, words, containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = '';
+    words.forEach(w => {
+      const btn = document.createElement('button');
+      btn.textContent = w;
+      btn.classList.add('word-btn');
+      btn.addEventListener('click', () => {
+        const state = speakingState[cardId];
+        if (state.selectedBtn) state.selectedBtn.classList.remove('selected');
+        state.selectedWord = w;
+        state.selectedBtn = btn;
+        btn.classList.add('selected');
+      });
+      container.appendChild(btn);
+      speakingState[cardId].wordToBtn.set(w, btn);
+      if (speakingState[cardId].used.has(w)) btn.classList.add('used');
+    });
+  }
+  function attachGapHandlers(cardElement, cardId) {
+    cardElement.querySelectorAll('.gap').forEach(gap => {
+      gap.addEventListener('click', () => {
+        const state = speakingState[cardId];
+        if (!state.selectedWord) return;
+        const word = state.selectedWord;
+        if (state.used.has(word) && gap.innerText.trim() !== word) { showToast("This word is already used!"); return; }
+        const old = gap.innerText.trim();
+        if (old !== '______' && old !== word) state.used.delete(old);
+        gap.innerText = word;
+        if (word === gap.dataset.correct) gap.classList.add('correct');
+        else gap.classList.add('incorrect');
+        state.used.add(word);
+        if (state.wordToBtn.get(word)) state.wordToBtn.get(word).classList.add('used');
+        if (state.selectedBtn) state.selectedBtn.classList.remove('selected');
+        state.selectedWord = null;
+        state.selectedBtn = null;
+      });
+    });
+  }
+  function resetCard(cardElement, cardId) {
+    cardElement.querySelectorAll('.gap').forEach(g => { g.innerText = '______'; g.classList.remove('correct','incorrect'); });
+    const state = speakingState[cardId];
+    state.used.clear();
+    state.wordToBtn.forEach(btn => btn.classList.remove('used'));
+    if (state.selectedBtn) state.selectedBtn.classList.remove('selected');
+    state.selectedWord = null;
+  }
+  function initSpeaking() {
+    const card1El = document.getElementById('card1');
+    const card2El = document.getElementById('card2');
+    buildWordBank('card1', card1Words, 'bankCard1');
+    buildWordBank('card2', card2Words, 'bankCard2');
+    attachGapHandlers(card1El, 'card1');
+    attachGapHandlers(card2El, 'card2');
+    document.querySelectorAll('.clear-selection').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const cardId = 'card' + btn.dataset.card;
+        const state = speakingState[cardId];
+        if (state.selectedBtn) state.selectedBtn.classList.remove('selected');
+        state.selectedWord = null; state.selectedBtn = null;
+      });
+    });
+    document.querySelectorAll('.reset-card').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const cardId = 'card' + btn.dataset.card;
+        const cardEl = document.getElementById(cardId);
+        resetCard(cardEl, cardId);
+      });
+    });
+    document.getElementById('globalResetBtn').addEventListener('click', () => {
+      resetCard(card1El, 'card1');
+      resetCard(card2El, 'card2');
+    });
+  }
+
+  // ==================== TF MODULE ====================
+  const fullTextTF = `<p><strong>What Do Teenagers Read?</strong></p><p>Writing essays is not my favourite pastime. I prefer solving maths problems or running my blog. You may say that writing for a blog and writing essays are just the same, but they’re not! Anyway, today we’ve got an assignment to write an essay about what genres teenagers prefer to read. At first, I wanted to write that teenagers do not like reading at all, and that is why they have no favourite genres. However, I then thought that the common belief that teenagers do not read may be just a stereotype, and not a fact. Indeed, a lot of senior people complain that we read much less than they did, but where is the proof? Has anyone ever done any research? Are there any figures, graphs, or diagrams proving that contemporary kids read less than teenagers sixty years ago, or how much less?</p><p>Feeling intrigued, I decided to search the web. Guess what! I was right – nobody has provided any evidence. I did not find any figures. But what I did find was a list of teenagers’ favourite genres! The list was generated by AI, of course, but it provides some interesting information to consider. So, according to AI, fantasy and adventure books are at the top of the list, and I agree with that completely. I also prefer stories about magic, quests for hidden keys, and portals to any other kinds of books.</p><p>The next in rank are love stories, books about relationships, and challenges of teenage romance, and here, my personal preferences do not coincide with my AI assistant’s choice. Not at all! I never read love stories, finding them too boring, and I was surprised to find out that they are so popular. On the other hand, why shouldn’t they be? My sister loves them, and her friends do, too. To be precise, the girls prefer watching romantic films to reading romantic books, but, anyway, the genre is the same.</p><p>Thrillers and crime stories are third in popularity. For some reason, this genre has always been popular with people of all ages. Just remember the queen of detective stories, Agatha Christie. I don’t think there’s any person who has never read any of her books – except for my sister, maybe. There are a few Agatha Christie books in our home library, but only mum can read them. Do you wonder why? Because they are in French, and mum is the only one in our family who knows French. I study Italian at school, but my level doesn’t allow me to read Italian books in the original. Probably, in a couple of years, I’ll be able to do it.</p><p>Science-fiction books take only fourth place in the ratings. At first, I thought AI was mistaken, but then I agreed with it. Our technological reality is breathtaking, and recent discoveries are so unbelievable and exciting, that science-fiction books cannot compete with science journals.</p><p>And you? What’s your favourite reading genre?</p>`;
+  const correctMap = {13:1,14:2,15:3,16:1,17:2,18:1,19:3};
+  let userSelections = {13:null,14:null,15:null,16:null,17:null,18:null,19:null};
+  function renderTFQuestions() {
+    const container = document.getElementById('tf-questions-container');
+    if(!container) return;
+    const statements = [
+      {num:13,text:"The narrator’s favourite genre is fantasy and adventure books."},
+      {num:14,text:"The narrator has found convincing evidence that today’s teenagers read less than their grandparents did."},
+      {num:15,text:"The narrator’s sister is younger than him."},
+      {num:16,text:"According to the narrator, nowadays science fiction is less popular than detective stories."},
+      {num:17,text:"The narrator reads books in Italian and French."},
+      {num:18,text:"The narrator’s sister is fond of books about romance and relationships."},
+      {num:19,text:"The narrator writes mainly about school life in the blog."}
+    ];
+    container.innerHTML = '';
+    statements.forEach(s => {
+      const card = document.createElement('div'); card.className = 'tf-question-card'; card.dataset.qnum = s.num;
+      card.innerHTML = `<div class="tf-question-stem"><div class="tf-q-num">${s.num}</div><div>${s.text}</div></div><div class="tf-options" id="opts-${s.num}"></div><div class="tf-feedback"><div class="tf-fb-msg" id="tf-fb-${s.num}"></div></div>`;
+      const optsDiv = card.querySelector(`#opts-${s.num}`);
+      [[1,'True'],[2,'False'],[3,'Not stated']].forEach(opt => {
+        const btn = document.createElement('div'); btn.className = 'tf-opt-btn'; btn.dataset.val = opt[0]; btn.innerHTML = `<span class="tf-letter">${opt[0]===1?'A':opt[0]===2?'B':'C'}</span> ${opt[1]}`;
+        btn.addEventListener('click', () => selectTFAnswer(s.num, opt[0]));
+        optsDiv.appendChild(btn);
+      });
+      container.appendChild(card);
+    });
+  }
+  function selectTFAnswer(q, val) {
+    userSelections[q] = val;
+    const card = document.querySelector(`.tf-question-card[data-qnum="${q}"]`);
+    if(card) card.querySelectorAll('.tf-opt-btn').forEach(btn => { if(parseInt(btn.dataset.val)===val) btn.classList.add('selected'); else btn.classList.remove('selected'); });
+    const fb = document.getElementById(`tf-fb-${q}`);
+    if(fb) { fb.style.display = 'none'; fb.innerHTML = ''; fb.className = 'tf-fb-msg'; }
+  }
+  function checkTF() {
+    let all = true; for(let i=13;i<=19;i++) if(userSelections[i]===null) all=false;
+    if(!all) { alert("Выберите вариант для всех утверждений (13–19)."); return; }
+    let correctCount=0;
+    for(let q=13;q<=19;q++) {
+      const isCorrect = userSelections[q] === correctMap[q];
+      if(isCorrect) correctCount++;
+      const fb = document.getElementById(`tf-fb-${q}`);
+      const answerLabel = correctMap[q]===1?'True':correctMap[q]===2?'False':'Not stated';
+      fb.innerHTML = isCorrect ? `✅ Верно.` : `❌ Неверно. Правильный ответ: ${answerLabel}.`;
+      fb.className = `tf-fb-msg ${isCorrect ? 'tf-correct' : 'tf-incorrect'}`;
+      fb.style.display = 'block';
+    }
+    const banner = document.getElementById('tfResultBanner');
+    banner.innerHTML = correctCount===7 ? "🎉 Превосходно! Все 7 ответов верны." : `📊 Результат: ${correctCount} из 7 правильных.`;
+    banner.className = `tf-result ${correctCount===7 ? 'tf-perfect' : 'tf-partial'}`;
+    banner.style.display = 'block';
+  }
+  function resetTF() {
+    for(let i=13;i<=19;i++) { userSelections[i]=null; }
+    renderTFQuestions();
+    document.getElementById('tf-text-block').innerHTML = fullTextTF;
+    document.getElementById('tfResultBanner').style.display = 'none';
+  }
+
+  // ==================== EMAIL & MONOLOGUE CAROUSELS ====================
+  function initCarousels() {
+    let emailIdx=0, monIdx=0;
+    const emailScreens = document.querySelectorAll('.email-screen');
+    const monScreens = document.querySelectorAll('.monologue-screen');
+    function updateEmail() { emailScreens.forEach((s,i)=>s.classList.toggle('active',i===emailIdx)); document.getElementById('current-email-num').innerText = emailIdx+1; document.getElementById('email-prev-btn').disabled = emailIdx===0; document.getElementById('email-next-btn').disabled = emailIdx===emailScreens.length-1; }
+    function updateMon() { monScreens.forEach((s,i)=>s.classList.toggle('active',i===monIdx)); document.getElementById('current-monologue-num').innerText = monIdx+1; document.getElementById('monologue-prev-btn').disabled = monIdx===0; document.getElementById('monologue-next-btn').disabled = monIdx===monScreens.length-1; }
+    document.getElementById('email-prev-btn')?.addEventListener('click',()=>{ if(emailIdx>0){emailIdx--; updateEmail();} });
+    document.getElementById('email-next-btn')?.addEventListener('click',()=>{ if(emailIdx<emailScreens.length-1){emailIdx++; updateEmail();} });
+    document.getElementById('monologue-prev-btn')?.addEventListener('click',()=>{ if(monIdx>0){monIdx--; updateMon();} });
+    document.getElementById('monologue-next-btn')?.addEventListener('click',()=>{ if(monIdx<monScreens.length-1){monIdx++; updateMon();} });
+    updateEmail(); updateMon();
+  }
+
+  // ==================== WRITING PRACTICE MODULE ====================
+  const writingPrompts = [
+    { prompt: "I think reading is popular with teenagers because it ...", hint: "broadens horizons / develops imagination / improves vocabulary", placeholder: "Example: ... because it develops imagination and helps them relax." },
+    { prompt: "Personally, I like reading stories about ... because ...", hint: "love / animals / fantasy / adventures", placeholder: "Example: ... about fantasy worlds because they let me escape reality." },
+    { prompt: "I learned to read when I was ... years old. My ... taught me.", hint: "age and who taught you", placeholder: "Example: I learned to read when I was 6. My mother taught me." },
+    { prompt: "I like reading about ... because ...", hint: "history / science / animals", placeholder: "Example: I like reading about history because it helps me understand the world." },
+    { prompt: "My favourite writer is ... He/she ...", hint: "famous / writes interesting stories", placeholder: "Example: My favourite writer is Jane Austen. She writes about deep emotions." },
+    { prompt: "I ... borrow books from the library because ...", hint: "always / never / sometimes", placeholder: "Example: I sometimes borrow books because it's free." },
+    { prompt: "I prefer printed books / e-books because ...", hint: "eco‑friendly / easy to carry", placeholder: "Example: I prefer e-books because they are easy to carry." },
+    { prompt: "I think reading in English is very useful because ...", hint: "helps learn new words / improves grammar", placeholder: "Example: ... because it improves my vocabulary." },
+    { prompt: "I would recommend a very interesting book. It’s called ... It’s written by ... It is about ...", hint: "title, author, summary", placeholder: "Example: 'The Alchemist' by Paulo Coelho. It is about a shepherd who follows his dreams." },
+    { prompt: "The school’s list of books is ... It’s usually about ... books.", hint: "long / short, number of books", placeholder: "Example: The school's list is quite long, about 12 books per year." },
+    { prompt: "I would like to write a book about ... because ...", hint: "topic important for teenagers", placeholder: "Example: about overcoming shyness because it can help many teenagers." },
+    { prompt: "In my opinion, a good writer should be ...", hint: "talented / creative / empathetic", placeholder: "Example: talented, creative and deeply curious about people." }
+  ];
+  function renderWriting() {
+    const container = document.getElementById('writingStatements');
+    if(!container) return;
+    container.innerHTML = '';
+    writingPrompts.forEach((item, idx) => {
+      const saved = localStorage.getItem(`reading_statement_${idx}`) || '';
+      const card = document.createElement('div'); card.className = 'statement-card';
+      card.innerHTML = `<div class="statement-header"><div class="num">${idx+1}</div><div class="prompt">${item.prompt}</div></div><div class="options-hint">${item.hint}</div><div class="answer-area"><textarea rows="2" placeholder="${item.placeholder.replace(/"/g, '&quot;')}">${saved.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]))}</textarea></div>`;
+      const ta = card.querySelector('textarea');
+      ta.addEventListener('input', (e) => localStorage.setItem(`reading_statement_${idx}`, e.target.value));
+      container.appendChild(card);
+    });
+  }
+  async function copyAllWriting() {
+    let text = '';
+    document.querySelectorAll('#writingStatements .statement-card').forEach((card, i) => {
+      const num = card.querySelector('.num').innerText;
+      const ans = card.querySelector('textarea').value.trim();
+      text += `${num}. ${ans || '(not completed)'}\n\n`;
+    });
+    if(!text.trim()) { showToast("✨ Nothing to copy yet — complete some sentences first!"); return; }
+    try { await navigator.clipboard.writeText(text); showToast("✅ All your answers copied!"); } catch(e) { showToast("⚠️ Could not copy manually."); }
+  }
+  function resetAllWriting() {
+    if(confirm("Are you sure? This will erase ALL your personalized sentences.")) {
+      for(let i=0;i<writingPrompts.length;i++) localStorage.removeItem(`reading_statement_${i}`);
+      renderWriting();
+      showToast("🧹 All answers cleared.");
+    }
+  }
+  function showToast(msg) { const toast = document.getElementById('toastMsg'); toast.textContent = msg; toast.style.opacity = '1'; setTimeout(()=>toast.style.opacity='0', 2000); }
+
+  // ==================== INIT ====================
+  document.addEventListener('DOMContentLoaded', () => {
+    buildGlobalNav();
+    initSpeaking();
+    renderTFQuestions(); document.getElementById('tf-text-block').innerHTML = fullTextTF;
+    document.getElementById('tfCheckBtn')?.addEventListener('click', checkTF);
+    document.getElementById('tfResetBtn')?.addEventListener('click', resetTF);
+    initCarousels();
+    renderWriting();
+    document.getElementById('copyAllWritingBtn')?.addEventListener('click', copyAllWriting);
+    document.getElementById('resetAllWritingBtn')?.addEventListener('click', resetAllWriting);
+    showPage('page-speaking');
+  });
+</script>
+</body>
+</html>
